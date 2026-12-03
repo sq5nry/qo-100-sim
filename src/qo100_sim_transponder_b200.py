@@ -345,8 +345,8 @@ class qo100_sim_transponder_b200(gr.top_block, Qt.QWidget):
         self.env_interp = env_interp = 50
         self.beacon_wpm = beacon_wpm = 12
         self.beacon_offset = beacon_offset = 245e3
-        self.beacon_lo_text = beacon_lo_text = "VVV DE N0CALL LOWER BCN"
-        self.beacon_hi_text = beacon_hi_text = "VVV DE N0CALL UPPER BCN"
+        self.beacon_lo_text = beacon_lo_text = "VVV DE SQ5NRY/B LOWER BCN"
+        self.beacon_hi_text = beacon_hi_text = "VVV DE SQ5NRY/B UPPER BCN"
         self.audio_rate = audio_rate = 48000
 
         ##################################################
@@ -541,7 +541,7 @@ class qo100_sim_transponder_b200(gr.top_block, Qt.QWidget):
                 6.76))
         self.beacon_lo_shift = blocks.rotator_cc(2.0*math.pi*(-beacon_offset)/samp_rate)
         self.beacon_lo_level = blocks.multiply_const_cc(10**(beacon_level_db/20.0))
-        self.beacon_lo_key = beacon_lo_key.blk(text=beacon_lo_text, wpm=beacon_wpm, env_rate=samp_rate/env_interp, pause_s=3.0)
+        self.beacon_lo_key = beacon_lo_key.blk(text=beacon_lo_text, wpm=beacon_wpm, env_rate=samp_rate/env_interp, pause_s=2)
         self.beacon_lo_interp = filter.interp_fir_filter_fff(env_interp, firdes.low_pass(env_interp, samp_rate, 2e3, 4e3))
         self.beacon_lo_interp.declare_sample_delay(0)
         self.beacon_lo_f2c = blocks.float_to_complex(1)
