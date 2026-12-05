@@ -6,8 +6,7 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 500 kHz linear transponder with two Morse beacons and a local USB
-      voice channel
+    description: 500 kHz linear transponder with two Morse beacons and a local USB voice channel
     gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
@@ -29,10 +28,11 @@ options:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [72, 36.0]
+    coordinate:
+    - 72
+    - 36.0
     rotation: 0
     state: enabled
-
 blocks:
 - name: audio_rate
   id: variable
@@ -43,7 +43,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [216, 1420.0]
+    coordinate:
+    - 216
+    - 1420.0
     rotation: 0
     state: enabled
 - name: beacon_hi_text
@@ -55,7 +57,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [224, 1084.0]
+    coordinate:
+    - 224
+    - 1084.0
     rotation: 0
     state: enabled
 - name: beacon_level_db
@@ -76,7 +80,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [48, 1020.0]
+    coordinate:
+    - 48
+    - 1020.0
     rotation: 0
     state: enabled
 - name: beacon_lo_text
@@ -88,7 +94,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [224, 1020.0]
+    coordinate:
+    - 224
+    - 1020.0
     rotation: 0
     state: enabled
 - name: beacon_offset
@@ -100,7 +108,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [224, 1244.0]
+    coordinate:
+    - 224
+    - 1244.0
     rotation: 0
     state: enabled
 - name: beacon_wpm
@@ -112,7 +122,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [352, 1156.0]
+    coordinate:
+    - 352
+    - 1156.0
     rotation: 0
     state: enabled
 - name: env_interp
@@ -124,7 +136,24 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [224, 1156.0]
+    coordinate:
+    - 224
+    - 1156.0
+    rotation: 0
+    state: enabled
+- name: import_os
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import os, sys
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1200
+    - 12
     rotation: 0
     state: enabled
 - name: leila_fft
@@ -136,7 +165,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2136, 1436.0]
+    coordinate:
+    - 2136
+    - 1436.0
     rotation: 0
     state: enabled
 - name: leila_limit_db
@@ -148,7 +179,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2360, 1420.0]
+    coordinate:
+    - 2360
+    - 1420.0
     rotation: 0
     state: enabled
 - name: leila_marker_dbfs
@@ -160,7 +193,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2344, 1508.0]
+    coordinate:
+    - 2344
+    - 1508.0
     rotation: 0
     state: enabled
 - name: leila_thresh_dbfs
@@ -172,7 +207,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2136, 1532.0]
+    coordinate:
+    - 2136
+    - 1532.0
     rotation: 0
     state: enabled
 - name: lvl_n1
@@ -184,7 +221,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [3040, 908.0]
+    coordinate:
+    - 3040
+    - 908.0
     rotation: 0
     state: enabled
 - name: lvl_n2
@@ -196,7 +235,177 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [3040, 988.0]
+    coordinate:
+    - 3040
+    - 988.0
+    rotation: 0
+    state: enabled
+- name: mon_decim
+  id: variable
+  parameters:
+    value: '25'
+    comment: 'Monitor: 625 kS/s / 25 = 25 kS/s'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 40
+    - 1470
+    rotation: 0
+    state: enabled
+- name: mon_freq
+  id: variable_qtgui_range
+  parameters:
+    label: Monitor frequency from band start (Hz)
+    value: 250e3
+    start: '0'
+    stop: passband
+    step: '10'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 640
+    - 1450
+    rotation: 0
+    state: enabled
+- name: mon_freq_abs
+  id: variable_qtgui_label
+  parameters:
+    label: Monitor dial (MHz)
+    type: string
+    value: '"%.4f" % ((tx_center - passband/2 + mon_freq)/1e6)'
+    formatter: None
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 840
+    - 1450
+    rotation: 0
+    state: enabled
+- name: mon_hi_hz
+  id: variable
+  parameters:
+    value: '2700'
+    comment: Monitor audio high edge, Hz
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 400
+    - 1470
+    rotation: 0
+    state: enabled
+- name: mon_lo_hz
+  id: variable
+  parameters:
+    value: '100'
+    comment: Monitor audio low edge, Hz
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 280
+    - 1470
+    rotation: 0
+    state: enabled
+- name: mon_mode
+  id: variable_qtgui_chooser
+  parameters:
+    label: Monitor mode
+    type: int
+    num_opts: '2'
+    value: '1'
+    option0: '1'
+    label0: USB
+    option1: '-1'
+    label1: LSB
+    widget: radio_buttons
+    orient: Qt.QHBoxLayout
+    options: '[0, 1, 2]'
+    labels: '[]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1000
+    - 1450
+    rotation: 0
+    state: enabled
+- name: mon_on
+  id: variable_qtgui_check_box
+  parameters:
+    label: Monitor on
+    value: 'True'
+    'true': 'True'
+    'false': 'False'
+    type: bool
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1320
+    - 1450
+    rotation: 0
+    state: enabled
+- name: mon_rate
+  id: variable
+  parameters:
+    value: samp_rate/mon_decim
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 160
+    - 1470
+    rotation: 0
+    state: enabled
+- name: mon_slack
+  id: variable
+  parameters:
+    value: 300e-6
+    comment: Produce audio slightly fast so the sound card never stalls the flowgraph
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 520
+    - 1470
+    rotation: 0
+    state: enabled
+- name: mon_vol_db
+  id: variable_qtgui_range
+  parameters:
+    label: Monitor volume (dB)
+    value: '30'
+    start: '-20'
+    stop: '70'
+    step: '1'
+    widget: counter_slider
+    rangeType: float
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1160
+    - 1450
     rotation: 0
     state: enabled
 - name: passband
@@ -208,7 +417,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [112, 580.0]
+    coordinate:
+    - 112
+    - 580.0
     rotation: 0
     state: enabled
 - name: rx_center
@@ -220,7 +431,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 484.0]
+    coordinate:
+    - 208
+    - 484.0
     rotation: 0
     state: enabled
 - name: rx_clip_dbfs
@@ -232,7 +445,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1016, 124.0]
+    coordinate:
+    - 1016
+    - 124.0
     rotation: 0
     state: enabled
 - name: rx_gain
@@ -253,7 +468,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [40, 756.0]
+    coordinate:
+    - 40
+    - 756.0
     rotation: 0
     state: enabled
 - name: rx_lo_offset
@@ -265,7 +482,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 668.0]
+    coordinate:
+    - 208
+    - 668.0
     rotation: 0
     state: enabled
 - name: rx_warn_dbfs
@@ -277,7 +496,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [856, 124.0]
+    coordinate:
+    - 856
+    - 124.0
     rotation: 0
     state: enabled
 - name: samp_rate
@@ -289,7 +510,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 580.0]
+    coordinate:
+    - 208
+    - 580.0
     rotation: 0
     state: enabled
 - name: tx_center
@@ -301,7 +524,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2968, 556.0]
+    coordinate:
+    - 2968
+    - 556.0
     rotation: 0
     state: enabled
 - name: tx_clip_dbfs
@@ -313,7 +538,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [856, 236.0]
+    coordinate:
+    - 856
+    - 236.0
     rotation: 0
     state: enabled
 - name: tx_gain
@@ -334,7 +561,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2960, 428.0]
+    coordinate:
+    - 2960
+    - 428.0
     rotation: 0
     state: enabled
 - name: tx_harmonic
@@ -346,7 +575,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [288, 140.0]
+    coordinate:
+    - 288
+    - 140.0
     rotation: 0
     state: enabled
 - name: tx_prefill_ms
@@ -358,7 +589,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [3120, 540.0]
+    coordinate:
+    - 3120
+    - 540.0
     rotation: 0
     state: enabled
 - name: tx_shift
@@ -370,7 +603,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2968, 324.0]
+    coordinate:
+    - 2968
+    - 324.0
     rotation: 0
     state: enabled
 - name: tx_target
@@ -382,7 +617,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2960, 236.0]
+    coordinate:
+    - 2960
+    - 236.0
     rotation: 0
     state: enabled
 - name: tx_warn_dbfs
@@ -394,7 +631,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1024, 212.0]
+    coordinate:
+    - 1024
+    - 212.0
     rotation: 0
     state: enabled
 - name: usrp_args
@@ -406,7 +645,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [88, 484.0]
+    coordinate:
+    - 88
+    - 484.0
     rotation: 0
     state: enabled
 - name: voice_level_db
@@ -427,7 +668,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [32, 1428.0]
+    coordinate:
+    - 32
+    - 1428.0
     rotation: 0
     state: enabled
 - name: voice_offset
@@ -439,7 +682,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [216, 1516.0]
+    coordinate:
+    - 216
+    - 1516.0
     rotation: 0
     state: enabled
 - name: voice_on
@@ -456,7 +701,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [32, 1564.0]
+    coordinate:
+    - 32
+    - 1564.0
     rotation: 0
     state: enabled
 - name: voice_slack
@@ -468,7 +715,23 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [216, 1604.0]
+    coordinate:
+    - 216
+    - 1604.0
+    rotation: 0
+    state: enabled
+- name: voice_wav_path
+  id: variable
+  parameters:
+    comment: Voice WAV next to the flowgraph script (portable path)
+    value: os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "beacon_voice_msg.wav")
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1200
+    - 100
     rotation: 0
     state: enabled
 - name: xpdr_gain_db
@@ -489,7 +752,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [208, 756.0]
+    coordinate:
+    - 208
+    - 756.0
     rotation: 0
     state: enabled
 - name: beacon_hi_f2c
@@ -505,7 +770,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 1136.0]
+    coordinate:
+    - 1040
+    - 1136.0
     rotation: 0
     state: enabled
 - name: beacon_hi_interp
@@ -524,43 +791,17 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [824, 1196.0]
+    coordinate:
+    - 824
+    - 1196.0
     rotation: 0
     state: enabled
 - name: beacon_hi_key
   id: epy_block
   parameters:
-    _source_code: "\"\"\"\nMorse keyer: click-shaped keying envelope generated at\
-      \ a low sample rate.\nLoops the text forever with a pause between repeats.\n\
-      \"\"\"\nimport numpy as np\nfrom gnuradio import gr\n\nMORSE = {\n    'A': '.-',\
-      \ 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',\n    'G': '--.',\
-      \ 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',\n    'M': '--',\
-      \ 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',\n    'S': '...',\
-      \ 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',\n    'Y': '-.--',\
-      \ 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',\n    '3': '...--',\
-      \ '4': '....-', '5': '.....', '6': '-....', '7': '--...',\n    '8': '---..',\
-      \ '9': '----.', '/': '-..-.', '?': '..--..', '.': '.-.-.-',\n    ',': '--..--',\
-      \ '-': '-....-', '=': '-...-', '+': '.-.-.',\n}\n\nEDGE_S = 0.005      # keying\
-      \ rise/fall time, s\n\n\nclass blk(gr.sync_block):\n    \"\"\"Morse keying envelope\
-      \ (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift and\
-      \ scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV\
-      \ DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0):\n        gr.sync_block.__init__(self,\
-      \ name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n\
-      \        units = []\n        for word in str(text).upper().split():\n      \
-      \      for ch in word:\n                code = MORSE.get(ch)\n             \
-      \   if code is None:\n                    continue\n                for sym\
-      \ in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n\
-      \                units += [0, 0]          # 3 units between characters\n   \
-      \         units += [0, 0, 0, 0]        # 7 units between words\n        if not\
-      \ units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n\
-      \        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units,\
-      \ dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s\
-      \ * env_rate) + 1)])\n        k = np.hanning(int(EDGE_S * env_rate) + 1)\n \
-      \       self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n\
-      \        self.pos = 0\n\n    def work(self, input_items, output_items):\n  \
-      \      out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n\
-      \        idx = (self.pos + np.arange(n)) % size\n        out[:] = self.table[idx]\n\
-      \        self.pos = (self.pos + n) % size\n        return n\n"
+    _source_code: "\"\"\"\nMorse keyer: click-shaped keying envelope generated at a low sample rate.\nLoops the text forever with a pause between repeats.\n\"\"\"\nimport numpy as np\nfrom gnuradio import gr\n\nMORSE = {\n    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',\n    'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',\n    'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',\n    'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',\n    'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',\n    '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...',\n    '8': '---..', '9': '----.', '/': '-..-.', '?': '..--..', '.': '.-.-.-',\n    ',': '--..--', '-': '-....-', '=': '-...-', '+': '.-.-.',\n}\n\nEDGE_S = 0.005      # keying rise/fall time, s\n\n\nclass blk(gr.sync_block):\n    \"\"\"Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift\
+      \ and scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0):\n        gr.sync_block.__init__(self, name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n        units = []\n        for word in str(text).upper().split():\n            for ch in word:\n                code = MORSE.get(ch)\n                if code is None:\n                    continue\n                for sym in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n                units += [0, 0]          # 3 units between characters\n            units += [0, 0, 0, 0]        # 7 units between words\n        if not units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units, dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s * env_rate) + 1)])\n\
+      \        k = np.hanning(int(EDGE_S * env_rate) + 1)\n        self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n        self.pos = 0\n\n    def work(self, input_items, output_items):\n        out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n        idx = (self.pos + np.arange(n)) % size\n        out[:] = self.table[idx]\n        self.pos = (self.pos + n) % size\n        return n\n"
     affinity: ''
     alias: ''
     comment: ''
@@ -571,14 +812,13 @@ blocks:
     text: beacon_hi_text
     wpm: beacon_wpm
   states:
-    _io_cache: ('Morse keyer', 'blk', [('text', "'VVV DE N0CALL'"), ('wpm', '12.0'),
-      ('env_rate', '12500.0'), ('pause_s', '3.0')], [], [('0', 'float', 1)], 'Morse
-      keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate,
-      shift and scale it with native blocks downstream.', [])
+    _io_cache: ('Morse keyer', 'blk', [('text', "'VVV DE N0CALL'"), ('wpm', '12.0'), ('env_rate', '12500.0'), ('pause_s', '3.0')], [], [('0', 'float', 1)], 'Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift and scale it with native blocks downstream.', [])
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [576, 1124.0]
+    coordinate:
+    - 576
+    - 1124.0
     rotation: 0
     state: enabled
 - name: beacon_hi_level
@@ -596,7 +836,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1432, 1180.0]
+    coordinate:
+    - 1432
+    - 1180.0
     rotation: 0
     state: enabled
 - name: beacon_hi_shift
@@ -613,7 +855,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1224, 1196.0]
+    coordinate:
+    - 1224
+    - 1196.0
     rotation: 0
     state: enabled
 - name: beacon_lo_f2c
@@ -629,7 +873,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 1032.0]
+    coordinate:
+    - 1040
+    - 1032.0
     rotation: 0
     state: enabled
 - name: beacon_lo_interp
@@ -648,43 +894,17 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [816, 1092.0]
+    coordinate:
+    - 816
+    - 1092.0
     rotation: 0
     state: enabled
 - name: beacon_lo_key
   id: epy_block
   parameters:
-    _source_code: "\"\"\"\nMorse keyer: click-shaped keying envelope generated at\
-      \ a low sample rate.\nLoops the text forever with a pause between repeats.\n\
-      \"\"\"\nimport numpy as np\nfrom gnuradio import gr\n\nMORSE = {\n    'A': '.-',\
-      \ 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',\n    'G': '--.',\
-      \ 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',\n    'M': '--',\
-      \ 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',\n    'S': '...',\
-      \ 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',\n    'Y': '-.--',\
-      \ 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',\n    '3': '...--',\
-      \ '4': '....-', '5': '.....', '6': '-....', '7': '--...',\n    '8': '---..',\
-      \ '9': '----.', '/': '-..-.', '?': '..--..', '.': '.-.-.-',\n    ',': '--..--',\
-      \ '-': '-....-', '=': '-...-', '+': '.-.-.',\n}\n\nEDGE_S = 0.005      # keying\
-      \ rise/fall time, s\n\n\nclass blk(gr.sync_block):\n    \"\"\"Morse keying envelope\
-      \ (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift and\
-      \ scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV\
-      \ DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0):\n        gr.sync_block.__init__(self,\
-      \ name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n\
-      \        units = []\n        for word in str(text).upper().split():\n      \
-      \      for ch in word:\n                code = MORSE.get(ch)\n             \
-      \   if code is None:\n                    continue\n                for sym\
-      \ in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n\
-      \                units += [0, 0]          # 3 units between characters\n   \
-      \         units += [0, 0, 0, 0]        # 7 units between words\n        if not\
-      \ units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n\
-      \        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units,\
-      \ dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s\
-      \ * env_rate) + 1)])\n        k = np.hanning(int(EDGE_S * env_rate) + 1)\n \
-      \       self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n\
-      \        self.pos = 0\n\n    def work(self, input_items, output_items):\n  \
-      \      out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n\
-      \        idx = (self.pos + np.arange(n)) % size\n        out[:] = self.table[idx]\n\
-      \        self.pos = (self.pos + n) % size\n        return n\n"
+    _source_code: "\"\"\"\nMorse keyer: click-shaped keying envelope generated at a low sample rate.\nLoops the text forever with a pause between repeats.\n\"\"\"\nimport numpy as np\nfrom gnuradio import gr\n\nMORSE = {\n    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',\n    'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',\n    'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',\n    'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',\n    'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',\n    '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...',\n    '8': '---..', '9': '----.', '/': '-..-.', '?': '..--..', '.': '.-.-.-',\n    ',': '--..--', '-': '-....-', '=': '-...-', '+': '.-.-.',\n}\n\nEDGE_S = 0.005      # keying rise/fall time, s\n\n\nclass blk(gr.sync_block):\n    \"\"\"Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift\
+      \ and scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0):\n        gr.sync_block.__init__(self, name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n        units = []\n        for word in str(text).upper().split():\n            for ch in word:\n                code = MORSE.get(ch)\n                if code is None:\n                    continue\n                for sym in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n                units += [0, 0]          # 3 units between characters\n            units += [0, 0, 0, 0]        # 7 units between words\n        if not units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units, dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s * env_rate) + 1)])\n\
+      \        k = np.hanning(int(EDGE_S * env_rate) + 1)\n        self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n        self.pos = 0\n\n    def work(self, input_items, output_items):\n        out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n        idx = (self.pos + np.arange(n)) % size\n        out[:] = self.table[idx]\n        self.pos = (self.pos + n) % size\n        return n\n"
     affinity: ''
     alias: ''
     comment: ''
@@ -695,14 +915,13 @@ blocks:
     text: beacon_lo_text
     wpm: beacon_wpm
   states:
-    _io_cache: ('Morse keyer', 'blk', [('text', "'VVV DE N0CALL'"), ('wpm', '12.0'),
-      ('env_rate', '12500.0'), ('pause_s', '3.0')], [], [('0', 'float', 1)], 'Morse
-      keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate,
-      shift and scale it with native blocks downstream.', [])
+    _io_cache: ('Morse keyer', 'blk', [('text', "'VVV DE N0CALL'"), ('wpm', '12.0'), ('env_rate', '12500.0'), ('pause_s', '3.0')], [], [('0', 'float', 1)], 'Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift and scale it with native blocks downstream.', [])
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [576, 1020.0]
+    coordinate:
+    - 576
+    - 1020.0
     rotation: 0
     state: enabled
 - name: beacon_lo_level
@@ -720,7 +939,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1432, 1068.0]
+    coordinate:
+    - 1432
+    - 1068.0
     rotation: 0
     state: enabled
 - name: beacon_lo_shift
@@ -737,7 +958,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1224, 1092.0]
+    coordinate:
+    - 1224
+    - 1092.0
     rotation: 0
     state: enabled
 - name: chan_filter
@@ -761,7 +984,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1048, 628.0]
+    coordinate:
+    - 1048
+    - 628.0
     rotation: 0
     state: enabled
 - name: combine
@@ -779,73 +1004,20 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1912, 656.0]
+    coordinate:
+    - 1912
+    - 656.0
     rotation: 0
     state: enabled
 - name: leila_ctl
   id: snippet
   parameters:
     alias: ''
-    code: "# LEILA-style policing of the transponder path:\n#  - finds received signals\
-      \ whose power in a 2.7 kHz slot exceeds leila_thresh_dbfs\n#  - marker: puts\
-      \ a two-tone siren on top of up to 3 offenders\n#  - limiter: attenuates only\
-      \ the offending slots down to threshold + leila_limit_db\n# Detection is done\
-      \ before the limiter (feed-forward), a few times per second.\nimport numpy as\
-      \ _np\nfrom PyQt5 import Qt as _QQt\n_le_mark_box = _QQt.QCheckBox(\"LEILA marker\"\
-      )\n_le_lim_box = _QQt.QCheckBox(\"LEILA limiter\")\n_le_mark_box.setChecked(True)\n\
-      _le_lim_box.setChecked(True)\n_le_lbl = _QQt.QLabel(\"LEILA: starting\")\n_le_row\
-      \ = _QQt.QHBoxLayout()\nfor _w in (_le_mark_box, _le_lim_box, _le_lbl):\n  \
-      \  _le_row.addWidget(_w)\n_le_row.addStretch(1)\nself.top_layout.addLayout(_le_row)\n\
-      \n_LE_TAPS = 1024       # limiter filter length (fixed delay of 512 samples)\n\
-      _LE_SLOT = 9          # bins summed for one signal slot (about 2.7 kHz)\n_LE_HOLD\
-      \ = 8          # frames of peak hold (about 0.4 s)\n_LE_GUARD = 16        #\
-      \ bins blanked around a found signal (about +-5 kHz)\n_LE_RELEASE = 10 ** (1.0\
-      \ / 20)   # limiter recovery per tick: 1 dB\n_le = {\"hist\": [], \"gain\":\
-      \ None, \"last\": None, \"tick\": 0, \"ident\": True}\n_le_marks = (self.leila_mark0,\
-      \ self.leila_mark1, self.leila_mark2)\n_le_win_taps = _np.hamming(_LE_TAPS)\n\
-      \ndef _le_identity():\n    if not _le[\"ident\"]:\n        taps = [0j] * _LE_TAPS\n\
-      \        taps[_LE_TAPS // 2] = 1 + 0j\n        self.leila_filter.set_taps(taps)\n\
-      \        _le[\"ident\"] = True\n        _le[\"last\"] = None\n    _le[\"gain\"\
-      ] = None\n\ndef _le_tick():\n    try:\n        x = _np.asarray(self.leila_probe.level(),\
-      \ dtype=_np.complex64)\n        n = len(x)\n        fs = float(self.samp_rate)\n\
-      \        thr_db = float(self.leila_thresh_dbfs)\n        lim_db = thr_db + float(self.leila_limit_db)\n\
-      \        mark_amp = 10 ** (float(self.leila_marker_dbfs) / 20.0)\n    except\
-      \ Exception:\n        return\n    if n < 64 or n % 2:\n        return\n    _le[\"\
-      tick\"] += 1\n    w = _np.hanning(n)\n    p = _np.abs(_np.fft.fftshift(_np.fft.fft(x\
-      \ * w))) ** 2 / (n * _np.sum(w * w))\n    slot = _np.convolve(p, _np.ones(_LE_SLOT),\
-      \ \"same\")\n    hist = _le[\"hist\"]\n    hist.append(slot)\n    del hist[:-_LE_HOLD]\n\
-      \    held = _np.max(hist, axis=0)\n\n    thr = 10 ** (thr_db / 10.0)\n    work\
-      \ = held.copy()\n    found = []\n    for _ in range(len(_le_marks)):\n     \
-      \   k = int(_np.argmax(work))\n        if work[k] <= thr:\n            break\n\
-      \        found.append(((k - n / 2.0) * fs / n, 10 * _np.log10(work[k] / thr)))\n\
-      \        work[max(0, k - _LE_GUARD):k + _LE_GUARD + 1] = 0.0\n\n    siren =\
-      \ 300.0 if (_le[\"tick\"] // 4) % 2 else -300.0\n    for i, src in enumerate(_le_marks):\n\
-      \        if _le_mark_box.isChecked() and i < len(found):\n            src.set_frequency(found[i][0]\
-      \ + siren)\n            src.set_amplitude(mark_amp)\n        else:\n       \
-      \     src.set_amplitude(0.0)\n\n    reduction = 0.0\n    if _le_lim_box.isChecked():\n\
-      \        lim = 10 ** (lim_db / 10.0)\n        target = _np.where(held > lim,\
-      \ _np.sqrt(lim / _np.maximum(held, 1e-20)), 1.0)\n        target = _np.minimum.reduce([_np.roll(target,\
-      \ s) for s in range(-4, 5)])\n        prev = _le[\"gain\"]\n        gain = target\
-      \ if prev is None or len(prev) != n else _np.minimum(target, _np.minimum(prev\
-      \ * _LE_RELEASE, 1.0))\n        _le[\"gain\"] = gain\n        reduction = -20\
-      \ * _np.log10(max(float(gain.min()), 1e-6))\n        if reduction < 0.05:\n\
-      \            _le_identity()\n        else:\n            g = gain.reshape(_LE_TAPS,\
-      \ n // _LE_TAPS).min(axis=1)\n            last = _le[\"last\"]\n           \
-      \ if last is None or _np.max(_np.abs(g - last)) > 0.02:\n                h =\
-      \ _np.fft.fftshift(_np.fft.ifft(_np.fft.ifftshift(g))) * _le_win_taps\n    \
-      \            self.leila_filter.set_taps([complex(v) for v in h])\n         \
-      \       _le[\"last\"] = g\n                _le[\"ident\"] = False\n    else:\n\
-      \        _le_identity()\n\n    if found:\n        f0, over = max(found, key=lambda\
-      \ t: t[1])\n        txt = \"LEILA: %d signal(s) over limit, worst +%.1f dB at\
-      \ %+.1f kHz (%.4f MHz)\" % (\n            len(found), over, f0 / 1e3, (float(self.tx_center)\
-      \ + f0) / 1e6)\n        if reduction > 0.05:\n            txt += \", limiting\
-      \ %.1f dB\" % reduction\n        if not (_le_mark_box.isChecked() or _le_lim_box.isChecked()):\n\
-      \            txt += \" (monitoring only)\"\n        _le_lbl.setText(txt)\n \
-      \       _le_lbl.setStyleSheet(\"color: black; background: orange; font-weight:\
-      \ bold; padding: 2px\")\n    else:\n        _le_lbl.setText(\"LEILA: no signal\
-      \ over %.1f dBFS\" % thr_db)\n        _le_lbl.setStyleSheet(\"color: green;\
-      \ padding: 2px\")\n\nself._leila_timer = _QQt.QTimer()\nself._leila_timer.timeout.connect(_le_tick)\n\
-      self._leila_timer.start(50)"
+    code: "# LEILA-style policing of the transponder path:\n#  - finds received signals whose power in a 2.7 kHz slot exceeds leila_thresh_dbfs\n#  - marker: puts a two-tone siren on top of up to 3 offenders\n#  - limiter: attenuates only the offending slots down to threshold + leila_limit_db\n# Detection is done before the limiter (feed-forward), a few times per second.\nimport numpy as _np\nfrom PyQt5 import Qt as _QQt\n_le_mark_box = _QQt.QCheckBox(\"LEILA marker\")\n_le_lim_box = _QQt.QCheckBox(\"LEILA limiter\")\n_le_mark_box.setChecked(True)\n_le_lim_box.setChecked(True)\n_le_lbl = _QQt.QLabel(\"LEILA: starting\")\n_le_row = _QQt.QHBoxLayout()\nfor _w in (_le_mark_box, _le_lim_box, _le_lbl):\n    _le_row.addWidget(_w)\n_le_row.addStretch(1)\nself.top_layout.addLayout(_le_row)\n\n_LE_TAPS = 1024       # limiter filter length (fixed delay of 512 samples)\n_LE_SLOT = 9          # bins summed for one signal slot (about 2.7 kHz)\n_LE_HOLD = 8          # frames of peak hold (about 0.4 s)\n\
+      _LE_GUARD = 16        # bins blanked around a found signal (about +-5 kHz)\n_LE_RELEASE = 10 ** (1.0 / 20)   # limiter recovery per tick: 1 dB\n_le = {\"hist\": [], \"gain\": None, \"last\": None, \"tick\": 0, \"ident\": True}\n_le_marks = (self.leila_mark0, self.leila_mark1, self.leila_mark2)\n_le_win_taps = _np.hamming(_LE_TAPS)\n\ndef _le_identity():\n    if not _le[\"ident\"]:\n        taps = [0j] * _LE_TAPS\n        taps[_LE_TAPS // 2] = 1 + 0j\n        self.leila_filter.set_taps(taps)\n        _le[\"ident\"] = True\n        _le[\"last\"] = None\n    _le[\"gain\"] = None\n\ndef _le_tick():\n    try:\n        x = _np.asarray(self.leila_probe.level(), dtype=_np.complex64)\n        n = len(x)\n        fs = float(self.samp_rate)\n        thr_db = float(self.leila_thresh_dbfs)\n        lim_db = thr_db + float(self.leila_limit_db)\n        mark_amp = 10 ** (float(self.leila_marker_dbfs) / 20.0)\n    except Exception:\n        return\n    if n < 64 or n % 2:\n        return\n    _le[\"\
+      tick\"] += 1\n    w = _np.hanning(n)\n    p = _np.abs(_np.fft.fftshift(_np.fft.fft(x * w))) ** 2 / (n * _np.sum(w * w))\n    slot = _np.convolve(p, _np.ones(_LE_SLOT), \"same\")\n    hist = _le[\"hist\"]\n    hist.append(slot)\n    del hist[:-_LE_HOLD]\n    held = _np.max(hist, axis=0)\n\n    thr = 10 ** (thr_db / 10.0)\n    work = held.copy()\n    found = []\n    for _ in range(len(_le_marks)):\n        k = int(_np.argmax(work))\n        if work[k] <= thr:\n            break\n        found.append(((k - n / 2.0) * fs / n, 10 * _np.log10(work[k] / thr)))\n        work[max(0, k - _LE_GUARD):k + _LE_GUARD + 1] = 0.0\n\n    siren = 300.0 if (_le[\"tick\"] // 4) % 2 else -300.0\n    for i, src in enumerate(_le_marks):\n        if _le_mark_box.isChecked() and i < len(found):\n            src.set_frequency(found[i][0] + siren)\n            src.set_amplitude(mark_amp)\n        else:\n            src.set_amplitude(0.0)\n\n    reduction = 0.0\n    if _le_lim_box.isChecked():\n        lim = 10\
+      \ ** (lim_db / 10.0)\n        target = _np.where(held > lim, _np.sqrt(lim / _np.maximum(held, 1e-20)), 1.0)\n        target = _np.minimum.reduce([_np.roll(target, s) for s in range(-4, 5)])\n        prev = _le[\"gain\"]\n        gain = target if prev is None or len(prev) != n else _np.minimum(target, _np.minimum(prev * _LE_RELEASE, 1.0))\n        _le[\"gain\"] = gain\n        reduction = -20 * _np.log10(max(float(gain.min()), 1e-6))\n        if reduction < 0.05:\n            _le_identity()\n        else:\n            g = gain.reshape(_LE_TAPS, n // _LE_TAPS).min(axis=1)\n            last = _le[\"last\"]\n            if last is None or _np.max(_np.abs(g - last)) > 0.02:\n                h = _np.fft.fftshift(_np.fft.ifft(_np.fft.ifftshift(g))) * _le_win_taps\n                self.leila_filter.set_taps([complex(v) for v in h])\n                _le[\"last\"] = g\n                _le[\"ident\"] = False\n    else:\n        _le_identity()\n\n    if found:\n        f0, over = max(found, key=lambda\
+      \ t: t[1])\n        txt = \"LEILA: %d signal(s) over limit, worst +%.1f dB at %+.1f kHz (%.4f MHz)\" % (\n            len(found), over, f0 / 1e3, (float(self.tx_center) + f0) / 1e6)\n        if reduction > 0.05:\n            txt += \", limiting %.1f dB\" % reduction\n        if not (_le_mark_box.isChecked() or _le_lim_box.isChecked()):\n            txt += \" (monitoring only)\"\n        _le_lbl.setText(txt)\n        _le_lbl.setStyleSheet(\"color: black; background: orange; font-weight: bold; padding: 2px\")\n    else:\n        _le_lbl.setText(\"LEILA: no signal over %.1f dBFS\" % thr_db)\n        _le_lbl.setStyleSheet(\"color: green; padding: 2px\")\n\nself._leila_timer = _QQt.QTimer()\nself._leila_timer.timeout.connect(_le_tick)\nself._leila_timer.start(50)"
     comment: LEILA-style per-signal marker and limiter
     priority: '0'
     section: main_after_init
@@ -853,7 +1025,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2144, 1324.0]
+    coordinate:
+    - 2144
+    - 1324.0
     rotation: 0
     state: enabled
 - name: leila_filter
@@ -873,7 +1047,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1464, 644.0]
+    coordinate:
+    - 1464
+    - 644.0
     rotation: 0
     state: enabled
 - name: leila_mark0
@@ -896,7 +1072,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1744, 1156.0]
+    coordinate:
+    - 1744
+    - 1156.0
     rotation: 0
     state: enabled
 - name: leila_mark1
@@ -919,7 +1097,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1744, 1300.0]
+    coordinate:
+    - 1744
+    - 1300.0
     rotation: 0
     state: enabled
 - name: leila_mark2
@@ -942,7 +1122,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1744, 1452.0]
+    coordinate:
+    - 1744
+    - 1452.0
     rotation: 0
     state: enabled
 - name: leila_mark_sum
@@ -960,7 +1142,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2000, 1312.0]
+    coordinate:
+    - 2000
+    - 1312.0
     rotation: 0
     state: enabled
 - name: leila_probe
@@ -975,7 +1159,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1424, 836.0]
+    coordinate:
+    - 1424
+    - 836.0
     rotation: 180
     state: enabled
 - name: leila_vec
@@ -993,46 +1179,18 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1432, 784.0]
+    coordinate:
+    - 1432
+    - 784.0
     rotation: 0
     state: enabled
 - name: level_ctl
   id: snippet
   parameters:
     alias: ''
-    code: "# Drive-level indication: RX in-band peak and TX (DAC) drive peak/RMS in\
-      \ dBFS,\n# with a 3 s peak hold, colour warning and an overdrive event counter.\n\
-      import math as _math, time as _time\nfrom PyQt5 import Qt as _LQt\n_lv_rx =\
-      \ _LQt.QLabel(\"RX peak: ?\")\n_lv_tx = _LQt.QLabel(\"TX drive: ?\")\n_lv_cnt\
-      \ = _LQt.QLabel(\"Overdrive events: 0\")\n_lv_rst = _LQt.QPushButton(\"Reset\"\
-      )\n_lv_row = _LQt.QHBoxLayout()\nfor _w in (_lv_rx, _lv_tx, _lv_cnt, _lv_rst):\n\
-      \    _lv_row.addWidget(_w)\n_lv_row.addStretch(1)\nself.top_layout.addLayout(_lv_row)\n\
-      _lv = {\"rx\": [], \"tx\": [], \"events\": 0, \"tx_red\": False, \"rx_red\"\
-      : False}\n_LV_HOLD_S = 3.0\n\ndef _lv_db(p):\n    return 10.0 * _math.log10(p)\
-      \ if p > 1e-12 else -120.0\n\ndef _lv_style(lbl, text, level, warn, clip):\n\
-      \    if level >= clip:\n        lbl.setStyleSheet(\"color: white; background:\
-      \ red; font-weight: bold; padding: 2px\")\n        text += \"  OVERDRIVE\"\n\
-      \    elif level >= warn:\n        lbl.setStyleSheet(\"color: black; background:\
-      \ orange; font-weight: bold; padding: 2px\")\n        text += \"  high\"\n \
-      \   else:\n        lbl.setStyleSheet(\"color: green; padding: 2px\")\n    lbl.setText(text)\n\
-      \ndef _lv_held(key, value):\n    now = _time.time()\n    hist = _lv[key]\n \
-      \   hist.append((now, value))\n    while hist and now - hist[0][0] > _LV_HOLD_S:\n\
-      \        hist.pop(0)\n    return max(v for _, v in hist)\n\ndef _lv_poll():\n\
-      \    try:\n        rx = _lv_db(self.rx_peak_probe.level())\n        tx = _lv_db(self.tx_peak_probe.level())\n\
-      \        tx_rms = _lv_db(self.tx_rms_probe.level())\n    except Exception:\n\
-      \        return\n    rx_h = _lv_held(\"rx\", rx)\n    tx_h = _lv_held(\"tx\"\
-      , tx)\n    _lv_style(_lv_rx, \"RX peak: %6.1f dBFS (3 s max %6.1f)\" % (rx,\
-      \ rx_h),\n              rx_h, self.rx_warn_dbfs, self.rx_clip_dbfs)\n    _lv_style(_lv_tx,\
-      \ \"TX drive peak: %6.1f dBFS, RMS %6.1f (3 s max %6.1f)\" % (tx, tx_rms, tx_h),\n\
-      \              tx_h, self.tx_warn_dbfs, self.tx_clip_dbfs)\n    for key, level,\
-      \ clip, name in ((\"tx_red\", tx, self.tx_clip_dbfs, \"TX drive\"),\n      \
-      \                             (\"rx_red\", rx, self.rx_clip_dbfs, \"RX input\"\
-      )):\n        red = level >= clip\n        if red and not _lv[key]:\n       \
-      \     _lv[\"events\"] += 1\n            print(\"[level] %s overdrive: %.1f dBFS\
-      \ peak\" % (name, level))\n        _lv[key] = red\n    _lv_cnt.setText(\"Overdrive\
-      \ events: %d\" % _lv[\"events\"])\n\ndef _lv_reset():\n    _lv[\"events\"] =\
-      \ 0\n    _lv[\"rx\"].clear()\n    _lv[\"tx\"].clear()\n\n_lv_rst.clicked.connect(_lv_reset)\n\
-      self._lv_timer = _LQt.QTimer()\nself._lv_timer.timeout.connect(_lv_poll)\nself._lv_timer.start(100)\n"
+    code: "# Drive-level indication: RX in-band peak and TX (DAC) drive peak/RMS in dBFS,\n# with a 3 s peak hold, colour warning and an overdrive event counter.\nimport math as _math, time as _time\nfrom PyQt5 import Qt as _LQt\n_lv_rx = _LQt.QLabel(\"RX peak: ?\")\n_lv_tx = _LQt.QLabel(\"TX drive: ?\")\n_lv_cnt = _LQt.QLabel(\"Overdrive events: 0\")\n_lv_rst = _LQt.QPushButton(\"Reset\")\n_lv_row = _LQt.QHBoxLayout()\nfor _w in (_lv_rx, _lv_tx, _lv_cnt, _lv_rst):\n    _lv_row.addWidget(_w)\n_lv_row.addStretch(1)\nself.top_layout.addLayout(_lv_row)\n_lv = {\"rx\": [], \"tx\": [], \"events\": 0, \"tx_red\": False, \"rx_red\": False}\n_LV_HOLD_S = 3.0\n\ndef _lv_db(p):\n    return 10.0 * _math.log10(p) if p > 1e-12 else -120.0\n\ndef _lv_style(lbl, text, level, warn, clip):\n    if level >= clip:\n        lbl.setStyleSheet(\"color: white; background: red; font-weight: bold; padding: 2px\")\n        text += \"  OVERDRIVE\"\n    elif level >= warn:\n        lbl.setStyleSheet(\"color: black;\
+      \ background: orange; font-weight: bold; padding: 2px\")\n        text += \"  high\"\n    else:\n        lbl.setStyleSheet(\"color: green; padding: 2px\")\n    lbl.setText(text)\n\ndef _lv_held(key, value):\n    now = _time.time()\n    hist = _lv[key]\n    hist.append((now, value))\n    while hist and now - hist[0][0] > _LV_HOLD_S:\n        hist.pop(0)\n    return max(v for _, v in hist)\n\ndef _lv_poll():\n    try:\n        rx = _lv_db(self.rx_peak_probe.level())\n        tx = _lv_db(self.tx_peak_probe.level())\n        tx_rms = _lv_db(self.tx_rms_probe.level())\n    except Exception:\n        return\n    rx_h = _lv_held(\"rx\", rx)\n    tx_h = _lv_held(\"tx\", tx)\n    _lv_style(_lv_rx, \"RX peak: %6.1f dBFS (3 s max %6.1f)\" % (rx, rx_h),\n              rx_h, self.rx_warn_dbfs, self.rx_clip_dbfs)\n    _lv_style(_lv_tx, \"TX drive peak: %6.1f dBFS, RMS %6.1f (3 s max %6.1f)\" % (tx, tx_rms, tx_h),\n              tx_h, self.tx_warn_dbfs, self.tx_clip_dbfs)\n    for key, level, clip,\
+      \ name in ((\"tx_red\", tx, self.tx_clip_dbfs, \"TX drive\"),\n                                   (\"rx_red\", rx, self.rx_clip_dbfs, \"RX input\")):\n        red = level >= clip\n        if red and not _lv[key]:\n            _lv[\"events\"] += 1\n            print(\"[level] %s overdrive: %.1f dBFS peak\" % (name, level))\n        _lv[key] = red\n    _lv_cnt.setText(\"Overdrive events: %d\" % _lv[\"events\"])\n\ndef _lv_reset():\n    _lv[\"events\"] = 0\n    _lv[\"rx\"].clear()\n    _lv[\"tx\"].clear()\n\n_lv_rst.clicked.connect(_lv_reset)\nself._lv_timer = _LQt.QTimer()\nself._lv_timer.timeout.connect(_lv_poll)\nself._lv_timer.start(100)\n"
     comment: RX/TX drive level indicator with overdrive warning
     priority: '0'
     section: main_after_init
@@ -1040,7 +1198,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [856, 36.0]
+    coordinate:
+    - 856
+    - 36.0
     rotation: 0
     state: enabled
 - name: mic
@@ -1059,34 +1219,121 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [632, 1372.0]
+    coordinate:
+    - 632
+    - 1372.0
     rotation: 0
     state: disabled
+- name: mon_audio
+  id: audio_sink
+  parameters:
+    samp_rate: audio_rate
+    device_name: ''
+    ok_to_block: 'False'
+    num_inputs: '1'
+    comment: 'Never blocks: a slow sound card cannot stall the transponder'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1280
+    - 1560
+    rotation: 0
+    state: enabled
+- name: mon_real
+  id: blocks_complex_to_real
+  parameters:
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 780
+    - 1580
+    rotation: 0
+    state: enabled
+- name: mon_resamp
+  id: pfb_arb_resampler_xxx
+  parameters:
+    type: fff
+    rrate: audio_rate/mon_rate*(1+mon_slack)
+    taps: firdes.low_pass(64, 64*mon_rate, 3.2e3, 2e3, window.WIN_BLACKMAN_HARRIS)
+    nfilts: '64'
+    atten: '80'
+    samp_delay: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 920
+    - 1560
+    rotation: 0
+    state: enabled
+- name: mon_ssb
+  id: band_pass_filter
+  parameters:
+    type: fir_filter_ccc
+    decim: '1'
+    interp: '1'
+    gain: '1'
+    samp_rate: mon_rate
+    low_cutoff_freq: mon_lo_hz if mon_mode > 0 else -mon_hi_hz
+    high_cutoff_freq: mon_hi_hz if mon_mode > 0 else -mon_lo_hz
+    width: '200'
+    win: window.WIN_HAMMING
+    beta: '6.76'
+    comment: 'Complex taps: keeps one sideband only'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 1560
+    rotation: 0
+    state: enabled
+- name: mon_volume
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: float
+    const: (10**(mon_vol_db/20.0)) if mon_on else 0
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1120
+    - 1580
+    rotation: 0
+    state: enabled
+- name: mon_xlate
+  id: freq_xlating_fir_filter_xxx
+  parameters:
+    type: ccc
+    decim: mon_decim
+    taps: firdes.low_pass(1, samp_rate, 4e3, 3e3)
+    center_freq: mon_freq - passband/2
+    samp_rate: samp_rate
+    comment: Tap of the summed downlink, shifted so the dial frequency sits at 0 Hz
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 330
+    - 1560
+    rotation: 0
+    state: enabled
 - name: ref_ctl
   id: snippet
   parameters:
     alias: ''
-    code: "# External 10 MHz reference (GPSDO on the B200 REF input):\n# checkbox\
-      \ to switch internal/external at run time + lock status.\nfrom PyQt5 import\
-      \ Qt as _Qt\n_ref_box = _Qt.QCheckBox(\"External 10 MHz ref (GPSDO)\")\n_ref_lbl\
-      \ = _Qt.QLabel(\"Ref: ?\")\n_row = _Qt.QHBoxLayout()\n_row.addWidget(_ref_box)\n\
-      _row.addWidget(_ref_lbl)\n_row.addStretch(1)\nself.top_layout.addLayout(_row)\n\
-      \ndef _ref_set(on):\n    src = \"external\" if on else \"internal\"\n    try:\n\
-      \        self.usrp_tx.set_clock_source(src, 0)\n        print(\"[ref] clock\
-      \ source ->\", src)\n    except Exception as e:\n        print(\"[ref] set_clock_source\
-      \ failed:\", e)\n    _ref_poll()\n\ndef _ref_poll():\n    try:\n        src\
-      \ = self.usrp_tx.get_clock_source(0)\n    except Exception:\n        src = \"\
-      ?\"\n    if src != \"external\":\n        _ref_lbl.setText(\"Ref: internal TCXO\"\
-      )\n        _ref_lbl.setStyleSheet(\"color: gray\")\n        return\n    try:\n\
-      \        locked = self.usrp_tx.get_mboard_sensor(\"ref_locked\", 0).to_bool()\n\
-      \    except Exception:\n        locked = None\n    if locked:\n        _ref_lbl.setText(\"\
-      Ref: external 10 MHz - LOCKED\")\n        _ref_lbl.setStyleSheet(\"color: green;\
-      \ font-weight: bold\")\n    else:\n        _ref_lbl.setText(\"Ref: external\
-      \ 10 MHz - NOT LOCKED\")\n        _ref_lbl.setStyleSheet(\"color: red; font-weight:\
-      \ bold\")\n\ntry:\n    _ref_box.setChecked(self.usrp_tx.get_clock_source(0)\
-      \ == \"external\")\nexcept Exception:\n    pass\n_ref_box.toggled.connect(_ref_set)\n\
-      self._ref_timer = _Qt.QTimer()\nself._ref_timer.timeout.connect(_ref_poll)\n\
-      self._ref_timer.start(1000)\n_ref_poll()"
+    code: "# External 10 MHz reference (GPSDO on the B200 REF input):\n# checkbox to switch internal/external at run time + lock status.\nfrom PyQt5 import Qt as _Qt\n_ref_box = _Qt.QCheckBox(\"External 10 MHz ref (GPSDO)\")\n_ref_lbl = _Qt.QLabel(\"Ref: ?\")\n_row = _Qt.QHBoxLayout()\n_row.addWidget(_ref_box)\n_row.addWidget(_ref_lbl)\n_row.addStretch(1)\nself.top_layout.addLayout(_row)\n\ndef _ref_set(on):\n    src = \"external\" if on else \"internal\"\n    try:\n        self.usrp_tx.set_clock_source(src, 0)\n        print(\"[ref] clock source ->\", src)\n    except Exception as e:\n        print(\"[ref] set_clock_source failed:\", e)\n    _ref_poll()\n\ndef _ref_poll():\n    try:\n        src = self.usrp_tx.get_clock_source(0)\n    except Exception:\n        src = \"?\"\n    if src != \"external\":\n        _ref_lbl.setText(\"Ref: internal TCXO\")\n        _ref_lbl.setStyleSheet(\"color: gray\")\n        return\n    try:\n        locked = self.usrp_tx.get_mboard_sensor(\"ref_locked\"\
+      , 0).to_bool()\n    except Exception:\n        locked = None\n    if locked:\n        _ref_lbl.setText(\"Ref: external 10 MHz - LOCKED\")\n        _ref_lbl.setStyleSheet(\"color: green; font-weight: bold\")\n    else:\n        _ref_lbl.setText(\"Ref: external 10 MHz - NOT LOCKED\")\n        _ref_lbl.setStyleSheet(\"color: red; font-weight: bold\")\n\ntry:\n    _ref_box.setChecked(self.usrp_tx.get_clock_source(0) == \"external\")\nexcept Exception:\n    pass\n_ref_box.toggled.connect(_ref_set)\nself._ref_timer = _Qt.QTimer()\nself._ref_timer.timeout.connect(_ref_poll)\nself._ref_timer.start(1000)\n_ref_poll()"
     comment: External 10 MHz reference toggle + lock indicator
     priority: '0'
     section: main_after_init
@@ -1094,7 +1341,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [280, 36.0]
+    coordinate:
+    - 280
+    - 36.0
     rotation: 0
     state: enabled
 - name: rx_max1
@@ -1113,7 +1362,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1120, 468.0]
+    coordinate:
+    - 1120
+    - 468.0
     rotation: 0
     state: enabled
 - name: rx_peak
@@ -1132,7 +1383,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1368, 476.0]
+    coordinate:
+    - 1368
+    - 476.0
     rotation: 0
     state: enabled
 - name: rx_peak_probe
@@ -1146,7 +1399,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1592, 452.0]
+    coordinate:
+    - 1592
+    - 452.0
     rotation: 0
     state: enabled
 - name: rx_pwr
@@ -1162,7 +1417,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [896, 480.0]
+    coordinate:
+    - 896
+    - 480.0
     rotation: 0
     state: enabled
 - name: rx_win1
@@ -1180,7 +1437,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1016, 408.0]
+    coordinate:
+    - 1016
+    - 408.0
     rotation: 0
     state: enabled
 - name: rx_win2
@@ -1198,7 +1457,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1264, 400.0]
+    coordinate:
+    - 1264
+    - 400.0
     rotation: 0
     state: enabled
 - name: spectrum
@@ -1279,7 +1540,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2104, 652.0]
+    coordinate:
+    - 2104
+    - 652.0
     rotation: 0
     state: enabled
 - name: ssb_filter
@@ -1304,7 +1567,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [848, 1364.0]
+    coordinate:
+    - 848
+    - 1364.0
     rotation: 0
     state: enabled
 - name: tx_avg
@@ -1324,7 +1589,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2232, 1092.0]
+    coordinate:
+    - 2232
+    - 1092.0
     rotation: 0
     state: enabled
 - name: tx_max1
@@ -1343,7 +1610,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2360, 876.0]
+    coordinate:
+    - 2360
+    - 876.0
     rotation: 0
     state: enabled
 - name: tx_peak
@@ -1362,7 +1631,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2648, 884.0]
+    coordinate:
+    - 2648
+    - 884.0
     rotation: 0
     state: enabled
 - name: tx_peak_probe
@@ -1376,7 +1647,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2832, 956.0]
+    coordinate:
+    - 2832
+    - 956.0
     rotation: 0
     state: enabled
 - name: tx_prefill
@@ -1396,7 +1669,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2368, 428.0]
+    coordinate:
+    - 2368
+    - 428.0
     rotation: 0
     state: enabled
 - name: tx_pwr
@@ -1412,7 +1687,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2056, 1024.0]
+    coordinate:
+    - 2056
+    - 1024.0
     rotation: 0
     state: enabled
 - name: tx_rms_probe
@@ -1426,7 +1703,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2480, 1116.0]
+    coordinate:
+    - 2480
+    - 1116.0
     rotation: 0
     state: enabled
 - name: tx_win1
@@ -1444,7 +1723,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2232, 952.0]
+    coordinate:
+    - 2232
+    - 952.0
     rotation: 0
     state: enabled
 - name: tx_win2
@@ -1462,7 +1743,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2512, 952.0]
+    coordinate:
+    - 2512
+    - 952.0
     rotation: 0
     state: enabled
 - name: undo_inversion
@@ -1477,7 +1760,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2128, 464.0]
+    coordinate:
+    - 2128
+    - 464.0
     rotation: 0
     state: enabled
 - name: usrp_rx
@@ -1913,7 +2198,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [584, 676.0]
+    coordinate:
+    - 584
+    - 676.0
     rotation: 0
     state: enabled
 - name: usrp_tx
@@ -2190,7 +2477,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2592, 444.0]
+    coordinate:
+    - 2592
+    - 444.0
     rotation: 0
     state: enabled
 - name: voice_level
@@ -2208,7 +2497,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1424, 1404.0]
+    coordinate:
+    - 1424
+    - 1404.0
     rotation: 0
     state: enabled
 - name: voice_resamp
@@ -2229,7 +2520,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 1372.0]
+    coordinate:
+    - 1040
+    - 1372.0
     rotation: 0
     state: enabled
 - name: voice_shift
@@ -2246,7 +2539,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1304, 1476.0]
+    coordinate:
+    - 1304
+    - 1476.0
     rotation: 0
     state: enabled
 - name: voice_wav
@@ -2255,7 +2550,7 @@ blocks:
     affinity: ''
     alias: ''
     comment: 48 kHz mono WAV, looped
-    file: C:/Users/pablos/Downloads/beacon_voice_msg.wav
+    file: voice_wav_path
     maxoutbuf: '0'
     minoutbuf: '0'
     nchan: '1'
@@ -2264,7 +2559,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [616, 1524.0]
+    coordinate:
+    - 616
+    - 1524.0
     rotation: 0
     state: enabled
 - name: waterfall
@@ -2325,7 +2622,9 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2104, 756.0]
+    coordinate:
+    - 2104
+    - 756.0
     rotation: 0
     state: enabled
 - name: xpdr_gain
@@ -2343,56 +2642,212 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1248, 708.0]
+    coordinate:
+    - 1248
+    - 708.0
     rotation: 0
     state: enabled
-
 connections:
-- [beacon_hi_f2c, '0', beacon_hi_shift, '0']
-- [beacon_hi_interp, '0', beacon_hi_f2c, '0']
-- [beacon_hi_key, '0', beacon_hi_interp, '0']
-- [beacon_hi_level, '0', combine, '2']
-- [beacon_hi_shift, '0', beacon_hi_level, '0']
-- [beacon_lo_f2c, '0', beacon_lo_shift, '0']
-- [beacon_lo_interp, '0', beacon_lo_f2c, '0']
-- [beacon_lo_key, '0', beacon_lo_interp, '0']
-- [beacon_lo_level, '0', combine, '1']
-- [beacon_lo_shift, '0', beacon_lo_level, '0']
-- [chan_filter, '0', xpdr_gain, '0']
-- [combine, '0', spectrum, '0']
-- [combine, '0', tx_pwr, '0']
-- [combine, '0', undo_inversion, '0']
-- [combine, '0', waterfall, '0']
-- [leila_filter, '0', combine, '0']
-- [leila_mark0, '0', leila_mark_sum, '0']
-- [leila_mark1, '0', leila_mark_sum, '1']
-- [leila_mark2, '0', leila_mark_sum, '2']
-- [leila_mark_sum, '0', combine, '4']
-- [leila_vec, '0', leila_probe, '0']
-- [rx_max1, '0', rx_win2, '0']
-- [rx_peak, '0', rx_peak_probe, '0']
-- [rx_pwr, '0', rx_win1, '0']
-- [rx_win1, '0', rx_max1, '0']
-- [rx_win2, '0', rx_peak, '0']
-- [ssb_filter, '0', voice_resamp, '0']
-- [tx_avg, '0', tx_rms_probe, '0']
-- [tx_max1, '0', tx_win2, '0']
-- [tx_peak, '0', tx_peak_probe, '0']
-- [tx_prefill, '0', usrp_tx, '0']
-- [tx_pwr, '0', tx_avg, '0']
-- [tx_pwr, '0', tx_win1, '0']
-- [tx_win1, '0', tx_max1, '0']
-- [tx_win2, '0', tx_peak, '0']
-- [undo_inversion, '0', tx_prefill, '0']
-- [usrp_rx, '0', chan_filter, '0']
-- [usrp_rx, '0', rx_pwr, '0']
-- [voice_level, '0', combine, '3']
-- [voice_resamp, '0', voice_shift, '0']
-- [voice_shift, '0', voice_level, '0']
-- [voice_wav, '0', ssb_filter, '0']
-- [xpdr_gain, '0', leila_filter, '0']
-- [xpdr_gain, '0', leila_vec, '0']
-
+- - beacon_hi_f2c
+  - '0'
+  - beacon_hi_shift
+  - '0'
+- - beacon_hi_interp
+  - '0'
+  - beacon_hi_f2c
+  - '0'
+- - beacon_hi_key
+  - '0'
+  - beacon_hi_interp
+  - '0'
+- - beacon_hi_level
+  - '0'
+  - combine
+  - '2'
+- - beacon_hi_shift
+  - '0'
+  - beacon_hi_level
+  - '0'
+- - beacon_lo_f2c
+  - '0'
+  - beacon_lo_shift
+  - '0'
+- - beacon_lo_interp
+  - '0'
+  - beacon_lo_f2c
+  - '0'
+- - beacon_lo_key
+  - '0'
+  - beacon_lo_interp
+  - '0'
+- - beacon_lo_level
+  - '0'
+  - combine
+  - '1'
+- - beacon_lo_shift
+  - '0'
+  - beacon_lo_level
+  - '0'
+- - chan_filter
+  - '0'
+  - xpdr_gain
+  - '0'
+- - combine
+  - '0'
+  - spectrum
+  - '0'
+- - combine
+  - '0'
+  - tx_pwr
+  - '0'
+- - combine
+  - '0'
+  - undo_inversion
+  - '0'
+- - combine
+  - '0'
+  - waterfall
+  - '0'
+- - leila_filter
+  - '0'
+  - combine
+  - '0'
+- - leila_mark0
+  - '0'
+  - leila_mark_sum
+  - '0'
+- - leila_mark1
+  - '0'
+  - leila_mark_sum
+  - '1'
+- - leila_mark2
+  - '0'
+  - leila_mark_sum
+  - '2'
+- - leila_mark_sum
+  - '0'
+  - combine
+  - '4'
+- - leila_vec
+  - '0'
+  - leila_probe
+  - '0'
+- - rx_max1
+  - '0'
+  - rx_win2
+  - '0'
+- - rx_peak
+  - '0'
+  - rx_peak_probe
+  - '0'
+- - rx_pwr
+  - '0'
+  - rx_win1
+  - '0'
+- - rx_win1
+  - '0'
+  - rx_max1
+  - '0'
+- - rx_win2
+  - '0'
+  - rx_peak
+  - '0'
+- - ssb_filter
+  - '0'
+  - voice_resamp
+  - '0'
+- - tx_avg
+  - '0'
+  - tx_rms_probe
+  - '0'
+- - tx_max1
+  - '0'
+  - tx_win2
+  - '0'
+- - tx_peak
+  - '0'
+  - tx_peak_probe
+  - '0'
+- - tx_prefill
+  - '0'
+  - usrp_tx
+  - '0'
+- - tx_pwr
+  - '0'
+  - tx_avg
+  - '0'
+- - tx_pwr
+  - '0'
+  - tx_win1
+  - '0'
+- - tx_win1
+  - '0'
+  - tx_max1
+  - '0'
+- - tx_win2
+  - '0'
+  - tx_peak
+  - '0'
+- - undo_inversion
+  - '0'
+  - tx_prefill
+  - '0'
+- - usrp_rx
+  - '0'
+  - chan_filter
+  - '0'
+- - usrp_rx
+  - '0'
+  - rx_pwr
+  - '0'
+- - voice_level
+  - '0'
+  - combine
+  - '3'
+- - voice_resamp
+  - '0'
+  - voice_shift
+  - '0'
+- - voice_shift
+  - '0'
+  - voice_level
+  - '0'
+- - voice_wav
+  - '0'
+  - ssb_filter
+  - '0'
+- - xpdr_gain
+  - '0'
+  - leila_filter
+  - '0'
+- - xpdr_gain
+  - '0'
+  - leila_vec
+  - '0'
+- - combine
+  - '0'
+  - mon_xlate
+  - '0'
+- - mon_xlate
+  - '0'
+  - mon_ssb
+  - '0'
+- - mon_ssb
+  - '0'
+  - mon_real
+  - '0'
+- - mon_real
+  - '0'
+  - mon_resamp
+  - '0'
+- - mon_resamp
+  - '0'
+  - mon_volume
+  - '0'
+- - mon_volume
+  - '0'
+  - mon_audio
+  - '0'
 metadata:
   file_format: 1
   grc_version: 3.10.12.0

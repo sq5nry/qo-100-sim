@@ -19,6 +19,7 @@ from gnuradio import filter
 from gnuradio.filter import firdes
 from gnuradio import gr
 from gnuradio.fft import window
+import os
 import sys
 import signal
 from PyQt5 import Qt
@@ -408,7 +409,7 @@ class qo100_sim_transponder_b200(gr.top_block, Qt.QWidget):
         self._waterfall_win = sip.wrapinstance(self.waterfall.qwidget(), Qt.QWidget)
 
         self.top_layout.addWidget(self._waterfall_win)
-        self.voice_wav = blocks.wavfile_source('C:/Users/pablos/Downloads/beacon_voice_msg.wav', True)
+        self.voice_wav = blocks.wavfile_source(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "beacon_voice_msg.wav"), True)
         self.voice_shift = blocks.rotator_cc(2.0*math.pi*voice_offset/samp_rate)
         self.voice_resamp = pfb.arb_resampler_ccf(
             (samp_rate/audio_rate*(1+voice_slack)),
