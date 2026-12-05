@@ -26,9 +26,9 @@ that cuts off below about 9 GHz) on the transmit port.
 ![Signal flow of the transponder](signal_flow.svg)
 
 The receive path runs left to right along the top row and the transmit path right to left along the
-bottom row. Solid lines carry the signal; dashed lines are measurement and control paths. A filled
-orange knob marks something adjustable while the flowgraph runs (slider or checkbox); a hollow knob
-marks a flowgraph variable.
+bottom row. Solid lines carry the signal; dashed lines are measurement and control paths. An orange
+knob marks something adjustable while the flowgraph runs (slider or checkbox). Sample rates assume
+UHD's automatic master clock of 40 MHz.
 
 Notes on the diagram:
 
