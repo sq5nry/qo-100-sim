@@ -85,6 +85,24 @@ blocks:
     - 1020.0
     rotation: 0
     state: enabled
+- name: beacon_lo_steady
+  id: variable_qtgui_check_box
+  parameters:
+    label: 'Lower beacon: steady carrier'
+    value: 'False'
+    'true': 'True'
+    'false': 'False'
+    type: bool
+    comment: Continuous carrier on the lower beacon, e.g. for antenna tuning
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1320
+    - 170
+    rotation: 0
+    state: enabled
 - name: beacon_lo_text
   id: variable
   parameters:
@@ -800,8 +818,8 @@ blocks:
   id: epy_block
   parameters:
     _source_code: "\"\"\"\nMorse keyer: click-shaped keying envelope generated at a low sample rate.\nLoops the text forever with a pause between repeats.\n\"\"\"\nimport numpy as np\nfrom gnuradio import gr\n\nMORSE = {\n    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',\n    'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',\n    'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',\n    'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',\n    'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',\n    '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...',\n    '8': '---..', '9': '----.', '/': '-..-.', '?': '..--..', '.': '.-.-.-',\n    ',': '--..--', '-': '-....-', '=': '-...-', '+': '.-.-.',\n}\n\nEDGE_S = 0.005      # keying rise/fall time, s\n\n\nclass blk(gr.sync_block):\n    \"\"\"Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift\
-      \ and scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0):\n        gr.sync_block.__init__(self, name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n        units = []\n        for word in str(text).upper().split():\n            for ch in word:\n                code = MORSE.get(ch)\n                if code is None:\n                    continue\n                for sym in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n                units += [0, 0]          # 3 units between characters\n            units += [0, 0, 0, 0]        # 7 units between words\n        if not units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units, dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s * env_rate) + 1)])\n\
-      \        k = np.hanning(int(EDGE_S * env_rate) + 1)\n        self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n        self.pos = 0\n\n    def work(self, input_items, output_items):\n        out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n        idx = (self.pos + np.arange(n)) % size\n        out[:] = self.table[idx]\n        self.pos = (self.pos + n) % size\n        return n\n"
+      \ and scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0, steady=False):\n        gr.sync_block.__init__(self, name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n        units = []\n        for word in str(text).upper().split():\n            for ch in word:\n                code = MORSE.get(ch)\n                if code is None:\n                    continue\n                for sym in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n                units += [0, 0]          # 3 units between characters\n            units += [0, 0, 0, 0]        # 7 units between words\n        if not units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units, dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s * env_rate)\
+      \ + 1)])\n        k = np.hanning(int(EDGE_S * env_rate) + 1)\n        self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n        self.pos = 0\n        self.steady = steady   # True: continuous carrier instead of Morse\n\n    def work(self, input_items, output_items):\n        out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n        idx = (self.pos + np.arange(n)) % size\n        out[:] = 1.0 if self.steady else self.table[idx]\n        self.pos = (self.pos + n) % size\n        return n\n"
     affinity: ''
     alias: ''
     comment: ''
@@ -811,6 +829,7 @@ blocks:
     pause_s: '3.0'
     text: beacon_hi_text
     wpm: beacon_wpm
+    steady: 'False'
   states:
     _io_cache: ('Morse keyer', 'blk', [('text', "'VVV DE N0CALL'"), ('wpm', '12.0'), ('env_rate', '12500.0'), ('pause_s', '3.0')], [], [('0', 'float', 1)], 'Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift and scale it with native blocks downstream.', [])
     bus_sink: false
@@ -903,8 +922,8 @@ blocks:
   id: epy_block
   parameters:
     _source_code: "\"\"\"\nMorse keyer: click-shaped keying envelope generated at a low sample rate.\nLoops the text forever with a pause between repeats.\n\"\"\"\nimport numpy as np\nfrom gnuradio import gr\n\nMORSE = {\n    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',\n    'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',\n    'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',\n    'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',\n    'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',\n    '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...',\n    '8': '---..', '9': '----.', '/': '-..-.', '?': '..--..', '.': '.-.-.-',\n    ',': '--..--', '-': '-....-', '=': '-...-', '+': '.-.-.',\n}\n\nEDGE_S = 0.005      # keying rise/fall time, s\n\n\nclass blk(gr.sync_block):\n    \"\"\"Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift\
-      \ and scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0):\n        gr.sync_block.__init__(self, name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n        units = []\n        for word in str(text).upper().split():\n            for ch in word:\n                code = MORSE.get(ch)\n                if code is None:\n                    continue\n                for sym in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n                units += [0, 0]          # 3 units between characters\n            units += [0, 0, 0, 0]        # 7 units between words\n        if not units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units, dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s * env_rate) + 1)])\n\
-      \        k = np.hanning(int(EDGE_S * env_rate) + 1)\n        self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n        self.pos = 0\n\n    def work(self, input_items, output_items):\n        out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n        idx = (self.pos + np.arange(n)) % size\n        out[:] = self.table[idx]\n        self.pos = (self.pos + n) % size\n        return n\n"
+      \ and scale it with native blocks downstream.\"\"\"\n\n    def __init__(self, text='VVV DE N0CALL', wpm=12.0, env_rate=12500.0, pause_s=3.0, steady=False):\n        gr.sync_block.__init__(self, name='Morse keyer', in_sig=None,\n                               out_sig=[np.float32])\n        units = []\n        for word in str(text).upper().split():\n            for ch in word:\n                code = MORSE.get(ch)\n                if code is None:\n                    continue\n                for sym in code:\n                    units += [1] * (1 if sym == '.' else 3) + [0]\n                units += [0, 0]          # 3 units between characters\n            units += [0, 0, 0, 0]        # 7 units between words\n        if not units:\n            units = [0]\n        dot = 1.2 / max(float(wpm), 1.0)\n        per_unit = max(int(round(dot * env_rate)), 1)\n        env = np.repeat(np.array(units, dtype=np.float64), per_unit)\n        env = np.concatenate([env, np.zeros(int(pause_s * env_rate)\
+      \ + 1)])\n        k = np.hanning(int(EDGE_S * env_rate) + 1)\n        self.table = np.convolve(env, k / k.sum(), mode='same').astype(np.float32)\n        self.pos = 0\n        self.steady = steady   # True: continuous carrier instead of Morse\n\n    def work(self, input_items, output_items):\n        out = output_items[0]\n        n = len(out)\n        size = len(self.table)\n        idx = (self.pos + np.arange(n)) % size\n        out[:] = 1.0 if self.steady else self.table[idx]\n        self.pos = (self.pos + n) % size\n        return n\n"
     affinity: ''
     alias: ''
     comment: ''
@@ -914,6 +933,7 @@ blocks:
     pause_s: '3.0'
     text: beacon_lo_text
     wpm: beacon_wpm
+    steady: beacon_lo_steady
   states:
     _io_cache: ('Morse keyer', 'blk', [('text', "'VVV DE N0CALL'"), ('wpm', '12.0'), ('env_rate', '12500.0'), ('pause_s', '3.0')], [], [('0', 'float', 1)], 'Morse keying envelope (float, 0..1) at a LOW sample rate (env_rate).\n    Interpolate, shift and scale it with native blocks downstream.', [])
     bus_sink: false

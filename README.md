@@ -52,7 +52,7 @@ Notes on the diagram:
 | Translation | downlink = uplink + 8089.500 MHz | Non-inverting, same as QO-100 |
 | Lower beacon | 10489.505 MHz | `tx_center` - `beacon_offset` (245 kHz) |
 | Upper beacon | 10489.995 MHz | `tx_center` + `beacon_offset` |
-| Voice carrier (USB, suppressed) | 10489.750 MHz | `tx_center` + `voice_offset` (0 Hz) |
+| Voice carrier (USB) | 10489.750 MHz | `tx_center` + `voice_offset` (0 Hz) |
 | Sample rate | 625 kS/s | `samp_rate`, same for RX and TX |
 
 ## Vital parameters
